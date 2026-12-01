@@ -2134,6 +2134,8 @@ begin
                 // NFaces is the one from FaceGroup
                 with MatArray[iMaterial] do
                   for j := 0 to NFaces - 1 do
+                  // skip face indices outside the mesh face list (malformed file)
+                  if FaceIndex[J] < PMesh3DS(Objects.Mesh[I])^.NFaces then
                   begin
                     Add(FaceArray[FaceIndex[J]].V1);
                     Add(FaceArray[FaceIndex[J]].V2);
